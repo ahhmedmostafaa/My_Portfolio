@@ -11,4 +11,5 @@ Built with plain HTML, CSS and JavaScript in a single `index.html`. No framework
 [LinkedIn](https://www.linkedin.com/in/ahmedmostafahussein) · [Email](mailto:a7medmostafa7777@gmail.com)
 
 Fonts: Schibsted Grotesk and JetBrains Mono (SIL OFL). Icons adapted from [Feather](https://feathericons.com) (MIT).
+
 Copyright 2026 Ahmed Mostafa Hussein. The content is not licensed for reuse.
