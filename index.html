@@ -257,8 +257,9 @@ html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:
 .sim-result strong{color:var(--accent);font-variant-numeric:tabular-nums}
 .sim-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
 .sim-replay{flex:none;font:700 13px "Schibsted Grotesk",system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+@keyframes softin{from{opacity:.5}to{opacity:1}}
 @keyframes node-pulse{0%,100%{box-shadow:0 0 0 3px var(--accent-soft)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 10%,transparent)}}
-@media (prefers-reduced-motion:no-preference){.sim-steps li.on .node{animation:node-pulse 1.1s ease-in-out infinite}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}
+@media (prefers-reduced-motion:no-preference){.sim-steps li.on .node{animation:node-pulse 1.1s ease-in-out infinite}html.theme-soft main,html.theme-soft footer.site{animation:softin .24s ease-out}}
 @media (prefers-reduced-motion:reduce){.sim-steps li,.sim-steps .node,.sim-result{transition:none}}
 @media (pointer:coarse){.sim-tool,.sim-replay{padding:10px 16px}}
 .sim-bar{position:absolute;left:0;right:0;top:0;height:3px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
@@ -572,7 +573,7 @@ function sync(){var d=cur()==="dark";b.setAttribute("aria-label",d?"Switch to li
 b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark",touch=window.matchMedia("(pointer:coarse)").matches,calm=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 function apply(){r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sync()}
 b.classList.add("swap");setTimeout(function(){b.classList.remove("swap")},360);
-if(touch||calm){if(document.startViewTransition&&!calm){document.startViewTransition(apply)}else{apply()}}
+if(touch||calm){apply();if(!calm){r.classList.add("theme-soft");setTimeout(function(){r.classList.remove("theme-soft")},300)}}
 else{r.classList.add("theme-fade");setTimeout(function(){r.classList.remove("theme-fade")},360);apply()}});
 if(mq.addEventListener)mq.addEventListener("change",function(){if(!r.hasAttribute("data-theme"))sync()});sync()})();</script>
 <script>(function(){var ids=["soc-lab","lab","approach","path","toolbox","credentials","more","contact"],links=document.querySelectorAll('nav a[href^="#"]'),t=false;
