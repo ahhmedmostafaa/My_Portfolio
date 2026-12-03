@@ -185,8 +185,10 @@ footer.site{margin-top:80px;padding:28px 0;border-top:1px solid var(--line);colo
 .det li>span{color:var(--ink);font-size:16px;font-weight:700;line-height:1.4}
 .det small{display:block;color:var(--mute);font-size:14px;font-weight:400;margin-top:2px}
 .det em{font:500 14px "JetBrains Mono",monospace;font-style:normal;color:var(--accent);white-space:nowrap}
-#soc-lab,#lab{padding-top:0}
-#soc-lab::before,#lab::before{content:"";display:block;height:1px;margin:72px 0;background:linear-gradient(90deg,transparent,var(--line) 14%,var(--line) 86%,transparent)}
+main>section{padding-top:0}
+main>section::before{content:"";display:block;height:1px;margin:56px 0;background:linear-gradient(90deg,transparent,var(--line) 14%,var(--line) 86%,transparent)}
+#lab::before{height:7px;width:150px;margin:40px auto;background:radial-gradient(circle,var(--accent) 3px,transparent 3.6px) center/7px 7px no-repeat,linear-gradient(90deg,transparent,var(--line-strong) 26%,var(--line-strong) 44%,transparent 44%,transparent 56%,var(--line-strong) 56%,var(--line-strong) 74%,transparent) center/100% 1px no-repeat}
+#lab{scroll-margin-top:10px}
 /* polish layer */
 ::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
 body::before{content:"";position:absolute;inset:0 0 auto 0;height:920px;z-index:-1;pointer-events:none;background:radial-gradient(760px 420px at 82% 6%,var(--accent-soft),transparent 70%),radial-gradient(620px 360px at 4% 2%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 70%),radial-gradient(circle at 1px 1px,var(--grid) 1px,transparent 0) 0 0/26px 26px;-webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 100%);mask-image:linear-gradient(#000 0,#000 40%,transparent 100%)}
@@ -271,6 +273,7 @@ html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:
 @keyframes simfill{from{width:0}to{width:100%}}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(46,184,114,.55)}100%{box-shadow:0 0 0 7px rgba(46,184,114,0)}}
 @media (prefers-reduced-motion:no-preference){.sim.running .sim-bar i{animation:simfill 3.4s linear forwards}.live{animation:live 1.8s ease-out infinite}}
+html{scroll-padding-top:23px}
 @media (max-width:820px){
  .hero,.case{grid-template-columns:minmax(0,1fr);gap:28px}
  .figrow{grid-template-columns:minmax(0,1fr);row-gap:14px}
@@ -316,9 +319,11 @@ html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:
  section{padding-top:56px}
  .hero{padding-top:28px}
  h2{font-size:26px}
- #soc-lab::before,#lab::before{margin:52px 0}
+ main>section::before{margin:44px 0}
+ #lab::before{margin:32px auto}
+ #lab{scroll-margin-top:6px}
  .kicker{font-size:12px}
- html{scroll-padding-top:24px}
+ html{scroll-padding-top:35px}
  .tools{grid-template-columns:minmax(0,1fr)}
  .tools>div:last-child{grid-column:auto}
  .photo{width:200px}
