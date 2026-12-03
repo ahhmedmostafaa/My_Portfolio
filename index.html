@@ -171,7 +171,7 @@ footer.site{margin-top:80px;padding:28px 0;border-top:1px solid var(--line);colo
 @media (prefers-reduced-motion:reduce){.sim,.glance,.fig-open,.fig-open img{transition:none}.sim:hover,.glance:hover,.fig-open:hover img{transform:none}}
 .kicker{display:block;font:500 13px "JetBrains Mono",monospace;color:var(--accent);margin:0 0 10px;letter-spacing:.01em}
 .points{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin:30px 0}
-.points>div{border-top:2px solid var(--line);padding-top:16px}
+.points>div::before{content:"";display:block;width:28px;height:3px;margin-bottom:14px;border-radius:2px;background:var(--accent)}
 .points h3{font-size:17px;margin:0 0 6px}
 .points p{font-size:15px;color:var(--mute);margin:0;max-width:none}
 .fig figcaption,.figfull figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
@@ -187,8 +187,8 @@ footer.site{margin-top:80px;padding:28px 0;border-top:1px solid var(--line);colo
 .det em{font:500 14px "JetBrains Mono",monospace;font-style:normal;color:var(--accent);white-space:nowrap}
 main>section{padding-top:0}
 main>section::before{content:"";display:block;height:1px;margin:56px 0;background:linear-gradient(90deg,transparent,var(--line) 14%,var(--line) 86%,transparent)}
-#lab::before{height:7px;width:150px;margin:40px auto;background:radial-gradient(circle,var(--accent) 3px,transparent 3.6px) center/7px 7px no-repeat,linear-gradient(90deg,transparent,var(--line-strong) 26%,var(--line-strong) 44%,transparent 44%,transparent 56%,var(--line-strong) 56%,var(--line-strong) 74%,transparent) center/100% 1px no-repeat}
-#lab{scroll-margin-top:10px}
+#lab::before{height:24px;width:200px;margin:32px auto;background:radial-gradient(circle,var(--accent) 3.5px,transparent 4px) center/24px 24px no-repeat,radial-gradient(circle,transparent 7px,color-mix(in srgb,var(--accent) 45%,transparent) 7.6px,color-mix(in srgb,var(--accent) 45%,transparent) 8.6px,transparent 9.2px) center/24px 24px no-repeat,radial-gradient(circle,var(--accent-soft),transparent 70%) center/24px 24px no-repeat,linear-gradient(90deg,transparent,var(--line-strong) 28%,var(--line-strong) 43%,transparent 43%,transparent 57%,var(--line-strong) 57%,var(--line-strong) 72%,transparent) center/100% 1px no-repeat}
+#lab{scroll-margin-top:1px}
 /* polish layer */
 ::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
 body::before{content:"";position:absolute;inset:0 0 auto 0;height:920px;z-index:-1;pointer-events:none;background:radial-gradient(760px 420px at 82% 6%,var(--accent-soft),transparent 70%),radial-gradient(620px 360px at 4% 2%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 70%),radial-gradient(circle at 1px 1px,var(--grid) 1px,transparent 0) 0 0/26px 26px;-webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 100%);mask-image:linear-gradient(#000 0,#000 40%,transparent 100%)}
@@ -280,7 +280,7 @@ html{scroll-padding-top:23px}
  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tools>div,.tools>div:nth-child(n+4){grid-column:auto}
  .tools>div:last-child{grid-column:1/-1}
- .points{grid-template-columns:minmax(0,1fr);gap:22px;margin:26px 0}
+ .points{grid-template-columns:minmax(0,1fr);gap:30px;margin:26px 0}
  .det li{grid-template-columns:minmax(0,1fr);gap:4px}
  .glance{grid-column:1;grid-row:3;margin-top:10px}
  .glance .g{flex:none;padding:14px 0}
@@ -320,8 +320,8 @@ html{scroll-padding-top:23px}
  .hero{padding-top:28px}
  h2{font-size:26px}
  main>section::before{margin:44px 0}
- #lab::before{margin:32px auto}
- #lab{scroll-margin-top:6px}
+ #lab::before{margin:22px auto}
+ #lab{scroll-margin-top:0}
  .kicker{font-size:12px}
  html{scroll-padding-top:35px}
  .tools{grid-template-columns:minmax(0,1fr)}
