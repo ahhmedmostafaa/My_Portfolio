@@ -87,7 +87,7 @@ h1,h2,.hero p,.lede{text-wrap:balance}
 .open i{width:9px;height:9px;border-radius:50%;background:#2eb872;display:block}
 .facts{margin-top:22px;color:var(--mute);font-size:15px}
 .case{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
-.figrow{margin-top:40px;display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);column-gap:32px;row-gap:12px;align-items:stretch}
+.figrow{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);column-gap:32px;row-gap:12px;align-items:stretch}
 .fig{display:contents}
 .fig-open{grid-column:1;grid-row:1;align-self:start}
 .fig figcaption{grid-column:1;grid-row:2;margin:0}
@@ -276,16 +276,40 @@ html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(46,184,114,.55)}100%{box-shadow:0 0 0 7px rgba(46,184,114,0)}}
 @media (prefers-reduced-motion:no-preference){.sim.running .sim-bar i{animation:simfill 3.4s linear forwards}.live{animation:live 1.8s ease-out infinite}}
 html{scroll-padding-top:23px}
+.hl{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:2663/1632;pointer-events:none}
+.hl .dim{fill:rgba(6,14,20,.62);opacity:0;transition:opacity .3s ease}
+.hl.on .dim{opacity:1}
+.hl .hole{display:none}
+.hl .hole[data-on]{display:inline}
+.hl .ring{fill:none;stroke:var(--accent);stroke-width:3px;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .3s ease}
+.hl .ring[data-on]{opacity:1}
+.glance{position:relative;overflow:hidden;background:radial-gradient(360px 230px at 100% 0,var(--accent-soft),transparent 70%),var(--panel);border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));padding:0 12px}
+.glance h3{padding:18px 10px 12px}
+.glance .g{border-top:0;padding:10px;border-radius:12px;transition:background-color .2s}
+.glance .gi{width:46px;height:46px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);transition:background-color .2s,color .2s}
+.glance strong{font-size:38px;color:var(--accent);letter-spacing:-.02em}
+.glance-hint{display:none;align-items:center;gap:8px;margin:0;padding:10px 10px 14px;max-width:none;font-size:13px;color:var(--mute)}
+.glance-hint svg{flex:none;color:var(--accent)}
+@media (hover:hover){.glance .g:hover,.glance .g:focus-visible{background:var(--accent-soft)}.glance .g:hover .gi,.glance .g:focus-visible .gi{background:var(--accent);color:var(--on-accent)}.glance-hint{display:flex}}
+@media (prefers-reduced-motion:reduce){.hl .dim,.hl .ring,.glance .g,.glance .gi{transition:none}}
+.figrow .fig-open{align-self:stretch;display:flex;align-items:center}
+.imgbox{position:relative;display:block;width:100%;transition:transform .5s ease}
+.imgbox img{transition:none}
+@media (hover:hover){.fig-open:hover .imgbox{transform:scale(1.02)}.fig-open:hover .imgbox img{transform:none}}
+@media (prefers-reduced-motion:reduce){.imgbox{transition:none}.fig-open:hover .imgbox{transform:none}}
+.glance strong{font-size:34px}
+.glance .gi{width:42px;height:42px}
 @media (max-width:820px){
  .hero,.case{grid-template-columns:minmax(0,1fr);gap:28px}
  .figrow{grid-template-columns:minmax(0,1fr);row-gap:14px}
+ .figrow .fig-open{display:block}
  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tools>div,.tools>div:nth-child(n+4){grid-column:auto}
  .tools>div:last-child{grid-column:1/-1}
  .points{grid-template-columns:minmax(0,1fr);gap:30px;margin:26px 0}
  .det li{grid-template-columns:minmax(0,1fr);gap:4px}
  .glance{grid-column:1;grid-row:3;margin-top:10px}
- .glance .g{flex:none;padding:14px 0}
+ .glance .g{flex:none;padding:14px 10px}
  .photo{justify-self:center;width:230px;max-width:none;aspect-ratio:1/1;border-radius:50%;object-position:center 12%;order:-1}
  .hero>div:first-child{text-align:center}
  .hero p{margin-left:auto;margin-right:auto}
@@ -444,16 +468,17 @@ html{scroll-padding-top:23px}
  <div class="figrow">
   <figure class="fig">
   <button class="fig-open" type="button" aria-label="Open the network diagram full screen" data-full="assets/images/ai-lab/network-topology.webp" data-w="2663" data-h="1632" data-title="Lab network topology" data-alt="GNS3 diagram of the lab network: four LAN zones with VLANs, joined by an OSPF-routed Cisco backbone, with a pfSense firewall at the edge and an Ubuntu AI server on its own subnet.">
-   <img src="assets/images/ai-lab/network-topology-1200.webp" srcset="assets/images/ai-lab/network-topology-800.webp 800w, assets/images/ai-lab/network-topology-1200.webp 1200w, assets/images/ai-lab/network-topology.webp 2663w" sizes="(max-width:820px) 100vw, 700px" width="2663" height="1632" style="aspect-ratio:2663/1632" loading="lazy" alt="GNS3 diagram of the lab network: four LAN zones with VLANs, joined by an OSPF-routed Cisco backbone, with a pfSense firewall at the edge and an Ubuntu AI server on its own subnet." decoding="async">
+   <span class="imgbox"><img src="assets/images/ai-lab/network-topology-1200.webp" srcset="assets/images/ai-lab/network-topology-800.webp 800w, assets/images/ai-lab/network-topology-1200.webp 1200w, assets/images/ai-lab/network-topology.webp 2663w" sizes="(max-width:820px) 100vw, 700px" width="2663" height="1632" style="aspect-ratio:2663/1632" loading="lazy" alt="GNS3 diagram of the lab network: four LAN zones with VLANs, joined by an OSPF-routed Cisco backbone, with a pfSense firewall at the edge and an Ubuntu AI server on its own subnet." decoding="async"><svg class="hl" viewBox="0 0 2663 1632" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="hl-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2663" height="1632"><rect width="2663" height="1632" fill="#fff"/><rect class="hole" data-k="zones" x="710" y="31" width="681" height="618" rx="18" fill="#000"/><rect class="hole" data-k="zones" x="1515" y="605" width="680" height="590" rx="18" fill="#000"/><rect class="hole" data-k="zones" x="4" y="609" width="683" height="590" rx="18" fill="#000"/><rect class="hole" data-k="zones" x="723" y="1134" width="691" height="495" rx="18" fill="#000"/><rect class="hole" data-k="routers" x="691" y="812" width="145" height="138" rx="18" fill="#000"/><rect class="hole" data-k="routers" x="992" y="621" width="145" height="138" rx="18" fill="#000"/><rect class="hole" data-k="routers" x="1000" y="1005" width="145" height="152" rx="18" fill="#000"/><rect class="hole" data-k="routers" x="1330" y="800" width="145" height="151" rx="18" fill="#000"/><rect class="hole" data-k="routers" x="1481" y="436" width="145" height="138" rx="18" fill="#000"/><rect class="hole" data-k="firewall" x="1692" y="204" width="152" height="164" rx="18" fill="#000"/><rect class="hole" data-k="server" x="2040" y="418" width="280" height="194" rx="18" fill="#000"/></mask></defs><rect class="dim" width="2663" height="1632" mask="url(#hl-mask)"/><rect class="ring" data-k="zones" x="710" y="31" width="681" height="618" rx="18"/><rect class="ring" data-k="zones" x="1515" y="605" width="680" height="590" rx="18"/><rect class="ring" data-k="zones" x="4" y="609" width="683" height="590" rx="18"/><rect class="ring" data-k="zones" x="723" y="1134" width="691" height="495" rx="18"/><rect class="ring" data-k="routers" x="691" y="812" width="145" height="138" rx="18"/><rect class="ring" data-k="routers" x="992" y="621" width="145" height="138" rx="18"/><rect class="ring" data-k="routers" x="1000" y="1005" width="145" height="152" rx="18"/><rect class="ring" data-k="routers" x="1330" y="800" width="145" height="151" rx="18"/><rect class="ring" data-k="routers" x="1481" y="436" width="145" height="138" rx="18"/><rect class="ring" data-k="firewall" x="1692" y="204" width="152" height="164" rx="18"/><rect class="ring" data-k="server" x="2040" y="418" width="280" height="194" rx="18"/></svg></span>
   </button>
   <figcaption><span>The lab in GNS3: four LAN zones with VLANs, joined by an OSPF-routed Cisco backbone, with a pfSense firewall at the edge and an Ubuntu AI server on its own subnet.</span><button class="fig-enlarge" type="button" aria-label="Open the diagram full screen"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
  </figure>
   <aside class="glance" aria-label="The network at a glance">
    <h3>Network at a glance</h3>
-   <div class="g"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span><div><strong>4</strong><span>LAN zones, 3 subnets each</span></div></div>
-   <div class="g"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></span><div><strong>5</strong><span>Cisco routers in the backbone</span></div></div>
-   <div class="g"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><strong>1</strong><span>pfSense firewall at the edge</span></div></div>
-   <div class="g"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span><div><strong>1</strong><span>Ubuntu AI server on its own subnet</span></div></div>
+   <div class="g" data-k="zones"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span><div><strong>4</strong><span>LAN zones, 3 subnets each</span></div></div>
+   <div class="g" data-k="routers"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></span><div><strong>5</strong><span>Cisco routers in the backbone</span></div></div>
+   <div class="g" data-k="firewall"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><strong>1</strong><span>pfSense firewall at the edge</span></div></div>
+   <div class="g" data-k="server"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span><div><strong>1</strong><span>Ubuntu AI server on its own subnet</span></div></div>
+   <p class="glance-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>Point at a row to highlight it</p>
   </aside>
  </div>
   <div class="metrics">
@@ -569,7 +594,7 @@ html{scroll-padding-top:23px}
 </section>
 <dialog class="viewer" id="viewer" aria-label="Enlarged project diagram">
   <div class="viewer-bar"><span id="viewer-title">Diagram</span><button class="viewer-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="viewer-body"><img id="viewer-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="2560" height="1280"></div>
+  <div class="viewer-body"><img id="viewer-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="2560" height="1280"></div>
  </dialog>
 </main>
 <footer class="site"><div class="wrap foot"><span>&copy; 2026 Ahmed Mostafa Hussein<span class="loc">. Cairo, Egypt.</span></span><a href="#top">Back to top</a></div></footer>
@@ -625,5 +650,10 @@ function pick(i){tools.forEach(function(b,k){b.setAttribute("aria-pressed",k===i
 tools.forEach(function(b,k){b.addEventListener("click",function(){pick(k)})});
 box.querySelector(".sim-replay").addEventListener("click",play);
 if("IntersectionObserver" in window&&!reduced){reset();var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();play()}},{threshold:.55});io.observe(box)}})();</script>
+<script>(function(){var wrap=document.querySelector(".figrow"),hl=wrap&&wrap.querySelector(".hl");if(!hl||!window.matchMedia("(hover:hover)").matches)return;
+var rows=[].slice.call(wrap.querySelectorAll(".glance .g")),shapes=[].slice.call(hl.querySelectorAll("[data-k]"));
+function show(k){hl.classList.add("on");shapes.forEach(function(e){if(e.getAttribute("data-k")===k)e.setAttribute("data-on","");else e.removeAttribute("data-on")})}
+function hide(){hl.classList.remove("on");shapes.forEach(function(e){e.removeAttribute("data-on")})}
+rows.forEach(function(r){var k=r.getAttribute("data-k");r.setAttribute("tabindex","0");r.addEventListener("mouseenter",function(){show(k)});r.addEventListener("mouseleave",hide);r.addEventListener("focus",function(){show(k)});r.addEventListener("blur",hide)})})();</script>
 </body>
 </html>
